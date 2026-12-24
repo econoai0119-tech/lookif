@@ -15,11 +15,14 @@
   const tr = (k) => (lang !== 'ko' && TEXT[lang][k]) || KO[k];
 
   // ── 받기 버튼: 주소가 있으면 모든 버튼을 그 주소로 연결한다 ──
+  // 화면 언어에 맞는 나라의 스토어로 보낸다(한국어 → 한국, 일본어 → 일본, 번체 → 대만). 영어는 나라 표시 없이 방문자 쪽 스토어로.
   const url = (window.APP_STORE_URL || '').trim();
+  const STORE_CC = { ko: 'kr', ja: 'jp', 'zh-Hant': 'tw' };
+  const storeUrl = () => (STORE_CC[lang] ? url.replace('://apps.apple.com/app/', '://apps.apple.com/' + STORE_CC[lang] + '/app/') : url);
   if (url) {
     root.classList.add('has-store');
     for (const a of $$('[data-store]')) {
-      a.href = url;
+      a.href = storeUrl();
       a.classList.remove('is-soon');
       a.removeAttribute('aria-disabled');
       $('.store-t', a).dataset.t = 'get';
@@ -153,6 +156,7 @@
     $('#mDesc').content = tr('desc'); $('#mOgDesc').content = tr('desc');
     for (const el of $$('[data-t]')) { const v = tr(el.dataset.t); if (el.innerHTML !== v) el.innerHTML = v; }
     for (const [da, at] of ATTRS) for (const el of $$('[' + da + ']')) { const v = tr(el.getAttribute(da)); if (el.getAttribute(at) !== v) el.setAttribute(at, v); }
+    if (url) for (const a of $$('[data-store]')) a.href = storeUrl();
     level.textContent = levelText(Math.round(noseV));
     sel.value = lang;
     root.classList.remove('i18n-wait');
