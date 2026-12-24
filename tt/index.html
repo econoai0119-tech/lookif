@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<script>
+  // 앱스토어 주소. 따옴표 안에 주소를 넣으면 이 페이지의 모든 받기 버튼이 그 주소로 연결됩니다.
+  window.APP_STORE_URL = "https://apps.apple.com/app/id6842968896";
+  // 처음 보여 줄 언어: 주소의 ?lang=ja 같은 표시 → 전에 고른 언어 → 브라우저 언어 → 그 밖은 영어
+  (function () {
+    var norm = function (x) { x = String(x || "").toLowerCase(); return x.indexOf("ko") === 0 ? "ko" : x.indexOf("ja") === 0 ? "ja" : x.indexOf("zh") === 0 ? "zh-Hant" : x.indexOf("en") === 0 ? "en" : ""; };
+    var L = "";
+    try { L = norm(new URLSearchParams(location.search).get("lang")); } catch (e) {}
+    try { if (!L) L = norm(localStorage.getItem("page_lang")); } catch (e) {}
+    var list = navigator.languages || [navigator.language];
+    for (var i = 0; i < list.length && !L; i++) L = norm(list[i]);
+    window.PAGE_LANG = L || "en";
+    var h = document.documentElement;
+    h.lang = window.PAGE_LANG;
+    h.className = "js" + (window.PAGE_LANG === "ko" ? "" : " i18n-wait");
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어떨까: 3D 가상 성형 시뮬레이터</title>
+<meta name="description" id="mDesc" content="예뻐지고 싶은데 뭘 해야 할지 모르겠을 때, 아이폰으로 내 얼굴을 3D로 찍고 코·눈·턱을 mm 단위로 바꿔 보는 앱.">
+<link rel="canonical" href="https://lookif.app/">
+<meta property="og:url" content="https://lookif.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" id="mOgTitle" content="어떨까: 3D 가상 성형 시뮬레이터">
+<meta property="og:description" id="mOgDesc" content="예뻐지고 싶은데 뭘 해야 할지 모르겠다면, 내 얼굴을 3D로 찍고 코·눈·턱을 mm 단위로 먼저 바꿔 보세요.">
+<meta name="theme-color" content="#101113">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="brand" href="/tt/" onclick="window.scrollTo(0,0);return false" aria-label="어떨까 처음으로" data-t-aria="brandAria">
+    <img src="img/icon.svg" width="30" height="30" alt="">
+    <span data-t="brand">어떨까</span>
+  </a>
+  <div class="top-r">
+    <label class="lang">
+      <svg class="lang-g" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c2 2 2.6 4.1 2.6 6.4S10 12.4 8 14.4C6 12.4 5.4 10.3 5.4 8S6 3.6 8 1.6Z"/></svg>
+      <select id="lang" aria-label="언어" data-t-aria="langAria">
+        <option value="ko" lang="ko">한국어</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      </select>
+      <svg class="lang-v" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.75 5 6.75l3-3"/></svg>
+    </label>
+    <a class="store small" data-store><span class="store-t" data-t="get">App Store에서 받기</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1 data-t="h1">예뻐지고 싶은데<br>방법을 모르겠다면</h1>
+      <p class="lead" data-t="lead">어떨까에서 내 얼굴로 먼저 바꿔 보세요. 아이폰으로 얼굴을 3D로 찍고 <span class="nb">코·눈·턱을</span> mm 단위로 바꿔 볼 수 있어요.</p>
+      <div class="cta" id="ctaHero">
+        <a class="store is-soon" data-store aria-disabled="true"><span class="store-t" data-t="soon">App Store 출시 예정</span></a>
+        <p class="fine" data-t="fine">Face ID가 되는 아이폰에서 쓸 수 있어요</p>
+      </div>
+    </div>
+
+    <figure class="demo" id="clipNose">
+      <div class="phone">
+        <div class="screen">
+          <div class="island" aria-hidden="true"></div>
+          <div class="viewer">
+            <img class="f-js" src="img/nose-00.webp" width="716" height="777" data-t-alt="altNose" alt="AI로 만든 예시 얼굴의 비스듬한 옆모습. 콧대 높이기 막대가 올라가면서 콧대가 조금씩 높아지는 화면이에요.">
+            <img class="f-still" src="img/nose-11.webp" width="716" height="777" data-t-alt="altNoseStill" alt="AI로 만든 예시 얼굴의 비스듬한 옆모습. 콧대를 약 3.5mm 높인 모습이에요.">
+            <canvas id="noseCv" width="716" height="777" aria-hidden="true"></canvas>
+          </div>
+          <div class="tabs" aria-hidden="true">
+            <span data-t="tab0">추천</span><span class="on"><b data-t="tab1">코</b><i id="tabN">1</i></span><span data-t="tab2">눈</span><span data-t="tab3">얼굴형</span><span data-t="tab4">입</span><span data-t="tab5">피부</span>
+          </div>
+          <div class="op" id="opNose" style="--pn:.55">
+            <div class="op-head">
+              <span class="op-name" data-t="opName">콧대 높이기</span>
+              <span class="op-level on" id="barLevel">보통 · 약 3.5mm</span>
+            </div>
+            <p class="op-desc" data-t="opDesc">미간부터 코끝까지 콧대를 높여요.</p>
+            <div class="track" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="op still" aria-hidden="true">
+            <div class="op-head"><span class="op-name" data-t="op2Name">코끝 높이기</span><span class="op-level" data-t="off">안 함</span></div>
+            <p class="op-desc" data-t="op2Desc">코끝을 앞으로 조금 더 높여요.</p>
+            <div class="track"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span data-t="cap">앱 시뮬레이션 화면 · AI로 만든 가상 인물</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec wrap">
+    <div class="spin">
+      <div class="txt rv">
+        <h2 data-t="h2a">무슨 시술을 받아야 할지<br>고민될 때</h2>
+        <p data-t="p2">코를 높여 보고, 턱을 줄여 보고, 옆에서도 돌려 볼 수 있어요.</p>
+      </div>
+      <figure class="turn" id="clipSpin">
+        <div class="stage">
+          <img src="img/spin-30.webp" width="720" height="781" loading="lazy" data-t-alt="altSpin" alt="AI로 만든 예시 얼굴. 정면에서 옆모습으로, 다시 반대쪽 옆모습으로 천천히 돌아가는 화면이에요.">
+          <canvas id="spinCv" width="720" height="781" aria-hidden="true"></canvas>
+        </div>
+        <div class="ruler" id="ruler" style="--pn:.5" aria-hidden="true">
+          <div class="ticks"><i></i></div>
+          <div class="marks"><span style="left:20%">45°</span><span style="left:50%" data-t="front">정면</span><span style="left:80%">45°</span></div>
+        </div>
+        <figcaption><span data-t="cap">앱 시뮬레이션 화면 · AI로 만든 가상 인물</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="split">
+      <div class="txt rv">
+        <h2 data-t="h2b">어디부터 바꿔 볼지<br>막막하다면</h2>
+        <p data-t="p3">한국·일본·중국·미국 인기 연예인 얼굴 가운데 나와 비율이 가장 비슷한 유형을 찾아 줘요.</p>
+      </div>
+      <figure class="shot rv">
+        <div class="shot-in"><img src="img/rec-top.webp" width="780" height="385" loading="lazy" data-t-src="srcRec" data-t-alt="altRec" alt="앱의 나라별 닮은꼴 화면. 나라와 성별을 고르면 닮은 유형 세 가지가 나와요."></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="last wrap">
+    <img src="img/icon.svg" width="76" height="76" alt="">
+    <h2 data-t="h2c">예뻐지고 싶을 때도<br>잘생겨지고 싶을 때도</h2>
+    <p class="last-say" data-t="say">어떨까에서 먼저 해 보세요.</p>
+    <div class="cta" id="ctaLast">
+      <a class="store is-soon" data-store aria-disabled="true"><span class="store-t" data-t="soon">App Store 출시 예정</span></a>
+      <p class="fine" data-t="fine2">Face ID가 되는 아이폰에서 쓸 수 있어요<br>찍은 얼굴은 이 아이폰 안에만 저장되고, 회원가입도 없어요</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <p class="foot-note" data-t="note">바꿔 본 모습은 화면 속 예상 그림이라 실제 수술·시술 결과와 다를 수 있어요. 이 앱은 미용 목적의 시뮬레이션이고, 의료기기가 아니며 질병의 진단이나 치료에 쓸 수 없어요.</p>
+  <div class="foot-row">
+    <p class="foot-name" data-t="footName">어떨까: 3D 가상 성형 시뮬레이터</p>
+    <ul>
+      <li><span data-t="contact">문의</span> <a href="mailto:hangyeolgachi2026@gmail.com">hangyeolgachi2026@gmail.com</a></li>
+      <li><a href="https://econoai0119-tech.github.io/eotteolkka/" data-t="support" data-t-href="hrefSupport">고객 지원</a></li>
+      <li><a href="https://econoai0119-tech.github.io/eotteolkka/privacy.html" data-t="privacy" data-t-href="hrefPrivacy">개인정보처리방침</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="store" data-store><span class="store-t" data-t="get">App Store에서 받기</span></a>
+</div>
+
+<script src="lang.js"></script>
+<script src="app.js"></script>
+<!-- 방문 통계(Cloudflare Web Analytics): 쿠키 없이 방문 수만 센다 -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bdb234854294f30be7febfba5a8260f"}'></script>
+</body>
+</html>
